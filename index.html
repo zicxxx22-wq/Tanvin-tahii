@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanvin & Tahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fffaf8;--bg2:#fde8ee;--gold:#c9a36b;--rose:#e58aa3;--ink:#3a2e33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;overflow-x:hidden}
+h1,h2,.serif{font-family:'Playfair Display',serif}
+
+/* floating hearts and sparkles */
+.float{position:fixed;bottom:-40px;pointer-events:none;color:var(--rose);opacity:.5;animation:rise linear forwards;z-index:1}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.spark{position:fixed;width:4px;height:4px;border-radius:50%;background:var(--gold);animation:tw 3s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.9;transform:scale(1.4)}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:opacity 1.2s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:500;letter-spacing:.02em}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(14px);animation:in .7s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.heart-icon{width:34px;height:34px;margin:18px auto 6px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.sub{opacity:0;animation:in 1s 2s forwards;letter-spacing:.3em;font-size:.8rem;text-transform:uppercase;color:#8b747c}
+#begin{margin-top:36px;opacity:0;animation:in 1s 2.6s forwards;border:1px solid var(--gold);background:rgba(255,255,255,.6);color:var(--ink);padding:14px 38px;border-radius:999px;font-size:.95rem;letter-spacing:.12em;cursor:pointer;position:relative;transition:transform .3s}
+#begin:hover{transform:translateY(-2px)}
+#begin::after{content:'';position:absolute;inset:-6px;border-radius:999px;border:1px solid var(--gold);animation:ring 2s infinite}
+@keyframes ring{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+
+/* main */
+#main{opacity:0;transition:opacity 1.4s;position:relative;z-index:2}
+#main.show{opacity:1}
+header{text-align:center;padding:70px 20px 20px}
+header h2{font-size:clamp(1.8rem,6vw,3rem);font-weight:500}
+.line{width:0;height:1px;background:var(--gold);margin:14px auto;transition:width 1.4s}
+.reveal.in .line,.line.in{width:90px}
+.reveal{opacity:0;transform:translateY(22px);transition:all 1s}
+.reveal.in{opacity:1;transform:none}
+section{max-width:980px;margin:0 auto;padding:30px 20px 60px}
+.hero{display:block;width:min(420px,88%);margin:10px auto 40px;aspect-ratio:3/4;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(229,138,163,.35);animation:floaty 6s ease-in-out infinite;cursor:pointer}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.frame{aspect-ratio:3/4;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:transform .4s,box-shadow .4s;position:relative;background:linear-gradient(135deg,#fbd5de,#f3e3c9)}
+.frame:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(229,138,163,.3)}
+.frame img,.hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.03) brightness(1.03)}
+.hint{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.8);border-radius:999px;padding:4px 10px;font-size:.7rem;color:#8b747c}
+footer{text-align:center;padding:40px 20px 70px;color:#8b747c;font-family:'Playfair Display',serif;font-style:italic}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(58,46,51,.45);backdrop-filter:blur(8px)}
+#lb.open{display:flex}
+.card{background:#fffdfc;width:min(440px,92vw);max-height:92vh;overflow:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:pop .55s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.card img{width:100%;max-height:60vh;object-fit:cover;display:block;border-radius:22px 22px 0 0}
+.note{padding:22px 26px 26px;text-align:center}
+.note .gl{width:60px;height:1px;background:var(--gold);margin:0 auto 14px}
+.note p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;line-height:1.5}
+.note small{display:block;margin-top:12px;color:#8b747c;letter-spacing:.15em;font-size:.7rem;text-transform:uppercase}
+.nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:none;width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+#prev{left:14px}#next{right:14px}
+#close{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.85);border:none;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+
+#mute{position:fixed;right:16px;bottom:16px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.8);cursor:pointer;display:none}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h1 id="title"></h1>
+  <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#e58aa3" stroke-width="1.5"><path d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3 2-1.8 3.5-3 5.5-3C21 5 23 8.6 21.3 12 19 16.4 12 21 12 21z"/></svg>
+  <div class="sub">Together, always</div>
+  <button id="begin">Tap to begin</button>
+</div>
+
+<div id="main">
+  <header class="reveal"><h2>Tanvin &amp; Tahi</h2><div class="line"></div></header>
+  <section>
+    <div class="hero reveal" data-i="0"><img src="photo1.jpg" alt="Tanvin and Tahi"></div>
+    <div class="reveal" style="text-align:center;margin-bottom:26px"><h2 style="font-size:1.8rem;font-weight:500">Moments</h2><div class="line"></div></div>
+    <div class="grid">
+      <div class="frame reveal" data-i="1"><img src="photo2.jpg" alt=""><span class="hint">tap me ♡</span></div>
+      <div class="frame reveal" data-i="2"><img src="photo3.jpg" alt=""><span class="hint">tap me ♡</span></div>
+      <div class="frame reveal" data-i="3"><img src="photo4.jpg" alt=""><span class="hint">tap me ♡</span></div>
+    </div>
+  </section>
+  <footer>Tanvin &amp; Tahi, forever</footer>
+</div>
+
+<div id="lb">
+  <div class="card" id="card">
+    <img id="lbimg" src="" alt="">
+    <div class="note"><div class="gl"></div><p id="lbnote"></p><small id="lbcount"></small></div>
+  </div>
+  <button class="nav" id="prev">‹</button><button class="nav" id="next">›</button>
+  <button id="close">✕</button>
+</div>
+
+<button id="mute" title="Music">♪</button>
+<audio id="song" src="lovesong.mp3" loop preload="auto"></audio>
+
+<script>
+const photos=['photo1.jpg','photo2.jpg','photo3.jpg','photo4.jpg'];
+const notes=[
+ 'You are the best part of every single day.',
+ 'Everything feels beautiful when you are beside me.',
+ 'Every moment with you is special to me.',
+ 'You are my today, my tomorrow, and my forever.'
+];
+
+// title letter by letter
+const t=document.getElementById('title');
+'Tanvin & Tahi'.split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=(i*0.12)+'s';t.appendChild(s)});
+
+// sparkles
+for(let i=0;i<22;i++){const s=document.createElement('div');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s)}
+
+// hearts
+function heart(x,y,big){const h=document.createElement('div');h.className='float';h.textContent='♥';h.style.left=(x??Math.random()*100)+(x?'px':'vw');if(y)h.style.bottom='auto',h.style.top=y+'px';h.style.fontSize=(big?18+Math.random()*22:10+Math.random()*16)+'px';h.style.animationDuration=(big?2.5+Math.random()*2:7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)}
+setInterval(()=>heart(),1400);
+function burst(cx,cy){for(let i=0;i<18;i++)setTimeout(()=>heart(cx+(Math.random()-.5)*160,cy+(Math.random()-.5)*60,true),i*40)}
+
+// begin
+const song=document.getElementById('song'),mute=document.getElementById('mute');
+document.getElementById('begin').onclick=e=>{
+  burst(innerWidth/2,innerHeight/2);
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('main').classList.add('show');
+  mute.style.display='block';
+  song.volume=0;song.currentTime=0; // change currentTime to start the song from a later second
+  song.play().catch(()=>{});
+  let v=0;const f=setInterval(()=>{v+=0.025;song.volume=Math.min(v,.8);if(v>=.8)clearInterval(f)},100);
+  observe();
+};
+mute.onclick=()=>{if(song.paused){song.play();mute.textContent='♪'}else{song.pause();mute.textContent='✕'}};
+
+// scroll reveal
+function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
+
+// lightbox
+let cur=0;const lb=document.getElementById('lb');
+function show(i,ev){cur=(i+photos.length)%photos.length;document.getElementById('lbimg').src=photos[cur];document.getElementById('lbnote').textContent=notes[cur];document.getElementById('lbcount').textContent='Photo '+(cur+1)+' of '+photos.length;lb.classList.add('open');const c=document.getElementById('card');c.style.animation='none';c.offsetHeight;c.style.animation='';if(ev)burst(ev.clientX,ev.clientY)}
+document.querySelectorAll('[data-i]').forEach(el=>el.onclick=e=>show(+el.dataset.i,e));
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(cur+1)};
+document.getElementById('close').onclick=()=>lb.classList.remove('open');
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+</script>
+</body>
+</html>
